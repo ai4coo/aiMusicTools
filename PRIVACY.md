@@ -17,13 +17,14 @@ On Windows the app also listens on a port of `127.0.0.1` while it runs, only so 
 
 ## What it stores on your computer
 
-| What | Windows | Linux |
-| --- | --- | --- |
-| Settings, with the date you accepted each model's license | `%APPDATA%\aiMusicTools\config` | `~/.config/aimusictools` |
-| Models and the log | `%APPDATA%\aiMusicTools\data` | `~/.local/share/aimusictools` |
-| Songs, unless you choose another folder | `Music\aiMusicTools` | `~/Music/aiMusicTools` |
+| What | Mac | Windows | Linux |
+| --- | --- | --- | --- |
+| Settings, with the date you accepted each model's license | `~/Library/Application Support/aiMusicTools` | `%APPDATA%\aiMusicTools\config` | `~/.config/aimusictools` |
+| Models and the log | `~/Library/Application Support/aiMusicTools` | `%APPDATA%\aiMusicTools\data` | `~/.local/share/aimusictools` |
+| Songs, unless you choose another folder | `~/Downloads/aiMusicTools` | `Downloads\aiMusicTools` | `~/Downloads/aiMusicTools` |
 
 - Beside each saved song is a small `.json` file that holds how it was made: the style, the lyrics and the settings.
+- The song's own file holds its title, style, lyrics and settings too, so whoever you give a song to can read them. No folder names, dates or anything about you or your computer are in it.
 - The log holds problems and a few milestones. With **Debug log** on (it is off by default) it also holds what the app did and how long it took. Lines are removed after 30 days, or sooner when the file passes 1 MB. The log stays on your computer.
 
 To remove everything, uninstall the app and delete these folders.
