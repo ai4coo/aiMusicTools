@@ -10,7 +10,7 @@ not on the releases page yet.
 **Contents**
 
 - [Install](#install)
-- [First run: choosing a model](#first-run-choosing-a-model)
+- [First run: the music model](#first-run-the-music-model)
 - [The window](#the-window)
 - [Making a song](#making-a-song)
 - [Your songs](#your-songs)
@@ -27,14 +27,17 @@ Downloads are on the [releases page](https://github.com/ai4coo/aiMusicTools/rele
 
 | Computer | File |
 | --- | --- |
+| Mac (Apple silicon, macOS 14 or later) | `aiMusicTools-<version>-macos-arm64.dmg` |
 | Windows | `aiMusicTools-Setup-<version>-vulkan-win-x64.zip` |
 | Linux | `aimusictools-vulkan_<version>_amd64.deb` |
-| Mac (Apple silicon) | Not available yet |
 
 The Windows and Linux files use Vulkan, which works with any recent AMD, Intel or NVIDIA graphics
 card. Some versions also come as a `cuda` file, for NVIDIA graphics cards only; it needs NVIDIA's
 driver. Without a usable graphics card the app runs on the processor, which takes far longer. The
 processor needs AVX2, which most have had since 2013.
+
+**Mac:** open the `.dmg` and drag **aiMusicTools** into **Applications**. The app is signed with a Developer ID
+and notarized by Apple, so macOS opens it without extra steps.
 
 **Windows:** unzip the file, run the installer inside and approve the administrator prompt. It
 installs for all users and adds Start menu and desktop shortcuts. If Windows shows a blue
@@ -49,24 +52,36 @@ cd ~/Downloads; sudo apt install ./aimusictools-vulkan_<version>_amd64.deb
 Installing the Vulkan or the CUDA build replaces the other. Installing a newer version keeps your
 settings, models and songs.
 
-## First run: choosing a model
+## First run: the music model
 
-The app comes without a model, so it cannot make songs until you pick one:
+The app comes without a model, so it cannot make songs until it has one:
 
-1. The **Create** tab opens with **Choose a model**. The same list is always in **Settings** (the
-   sliders button at the right) under **Model**.
-2. Press **Download** at a model. The app shows the model's own license first; nothing is
-   downloaded until you press **Accept and download**.
-3. The app downloads the publisher's files from [Hugging Face](https://huggingface.co) and checks
-   each one. ACE-Step 1.5 is about 10 GB, ACE-Step 1.5 Base about 6 GB and ACE Music V1 Flash about
-   11 GB. If you quit, the download goes on where it stopped.
-4. The app then makes the size you chose, on this computer. **Standard** (8-bit, the default) needs
+1. The first start opens with the license of **ACE Music V1 Flash**, the model for new songs.
+   Nothing is downloaded until you press **Accept and download**. With **Not now** the app opens
+   without a model; **Download** on the **Create** tab, or the next start, brings the license back.
+2. The app downloads the publisher's files from [Hugging Face](https://huggingface.co), about 11 GB,
+   and checks each one. If you quit, the download goes on where it stopped.
+3. The app then makes the size you chose, on this computer. **Standard** (8-bit, the default) needs
    about half the memory of **Full** (16-bit), the published quality. The download is kept, so allow
-   about 15 GB of free space for ACE-Step 1.5 at Standard, 10 GB for ACE-Step 1.5 Base and 17 GB for
-   ACE Music V1 Flash.
-5. The first model is then used right away. If you download another one, press **Use** to change to it.
+   about 17 GB of free space for ACE Music V1 Flash at Standard.
+4. The model is then used right away.
 
 After that the app needs no internet connection.
+
+![The first start](docs/screenshots/first-run-dark.png)
+
+### Other models
+
+Three more models are in **Settings** (the sliders button at the right) under **Model**:
+
+| Model | What it adds | Download | Free space at Standard |
+| --- | --- | --- | --- |
+| ACE-Step 1.5 | Songs in 50 languages, covers, and redoing a part of a song | about 10 GB | about 15 GB |
+| ACE-Step 1.5 XL | ACE-Step 1.5 with a music generator twice as large: slower, and needs more memory | about 25 GB | about 34 GB |
+| ACE-Step 1.5 Base | Single tracks: take one out of a song, or add new ones | about 6 GB | about 10 GB |
+
+Press **Download** at one: the app shows that model's own license first, and downloads nothing until
+you accept it. Then press **Use** to change to it. A model you already have stays as it is.
 
 ## The window
 
@@ -79,12 +94,17 @@ The tabs are **Create**, **Songs** and **API**. The sliders button at the right 
 press it again to go back. Options most people never change are under **Advanced**, closed until you
 open it.
 
+On a GPU, the orange line at the top also shows how much of its memory is free, for example
+**GPU Free: 9.8 GB**. It counts every program that uses the card, and is read every 3 seconds while
+the window is in front. On a Mac the GPU shares the computer's memory, so there it is what is left for
+this app.
+
 ## Making a song
 
 On the **Create** tab:
 
-- **Start from**: **New song**, or another song on your computer (WAV, FLAC or MP3), which must be
-  yours to use:
+- **Start from**: **New song**, or, with one of the ACE-Step 1.5 models, another song on your
+  computer (WAV, FLAC or MP3), which must be yours to use:
   - **Cover** keeps the song's tune and structure and plays it in the style you describe.
     **Closeness** sets how much it follows the song.
   - **Redo a part** makes the seconds you name anew and leaves the rest as it was. **Change** sets how
@@ -93,7 +113,7 @@ On the **Create** tab:
     ACE-Step 1.5 Base, it keeps its old tune.
     A part that comes out louder than the song is turned down to match it.
 
-  With ACE-Step 1.5 Base there are three more:
+  With ACE-Step 1.5 Base ([Other models](#other-models)) there are three more:
   - **Take out a track** gives one track of the song alone, such as the vocals or the drums. It is
     made anew from the song, so it is close to the original and not the same. It needs no style.
   - **Add a track** makes one new track that goes with the song, such as a bass. Describe only that
@@ -101,9 +121,11 @@ On the **Create** tab:
   - **Complete a song** makes several tracks that a song of one or few tracks lacks, together.
     Describe them under **Style**.
 
-  With **Mix in** on, the new tracks are put on top of the song; with it off, they come alone. About
-  one time in four the model gives back the song itself instead. Try another seed then; a style that
-  names the instrument helps.
+  With **Mix in** on, the new tracks are put on top of the song; with it off, they come alone.
+  Now and then the model gives back the song itself, or silence, or another instrument instead of
+  the vocals. The app notices most of these and begins again, up to 4 tries in all, and writes it in
+  the log. If the track isn't right, or singing is missing in a part of it, try another seed; a style
+  that names the instrument helps.
 
   The result is as long as the song it starts from. ACE Music V1 Flash can only make new songs.
 - **Style**: genre, mood, instruments and voice in a few words, for example `warm acoustic folk,
@@ -127,6 +149,8 @@ On the **Create** tab:
 - **Random seed** (on by default): every song is new. Turn it off and type a number to make the same
   song again from the same settings.
 - **Auto tempo** (on by default): turn it off to set the beats per minute.
+- **Auto beat** (on by default): turn it off to choose the beats of a bar: 2/4, 3/4, 4/4 or 6/8. Blues,
+  rock and pop are mostly 4/4.
 - **Auto steps** (on by default): the model's own number of steps. Turn it off to set it; more steps
   take longer.
 - **Plan first** (on by default): the model writes a plan of the song before the music. That gives a
@@ -135,20 +159,33 @@ On the **Create** tab:
 - **Key**: Auto, or the key and scale you choose.
 
 **Make song** starts, and becomes **Stop** while the song is being made. The bar shows how far it
-has got. When it is done, **Play** and **Pause** and the slider play it in the app.
+has got. When it is done, **Play** and **Pause** and the slider play it in the app. While a song
+is being made, nothing can be played.
 
 ## Your songs
 
 The **Songs** tab lists what you saved, newest first. For each song: **Play**, **Show in folder**,
 **Use again** (puts its style, lyrics and settings back on the Create tab) and **Delete**.
 
-Songs are WAV files (48 kHz, stereo, 24-bit), with a small `.json` file beside each that holds how it
-was made. A new song never replaces an older one.
+Songs are WAV files (48 kHz, stereo, 24-bit), or MP3s (320 kbit/s, about 7 times smaller), or both, as
+you choose with **Song format** in **Settings > General**. A small `.json` file beside each holds how
+it was made. Each song also carries its title, style, lyrics and settings (model, size, seed, and the tempo,
+key, beat and length you set) inside its own file, where other players show them. No folder names
+and nothing about you go in. A new song never replaces an older one.
+
+If the app cannot write in the save folder, the song stays in the player: press **Choose folder…**
+there to keep it in another one. On Windows this happens when **Controlled folder access** in Windows
+Security protects the folder; you can also allow the app there. A Mac asks whether the app may
+use the Downloads folder. If you said no, allow it in **System Settings**, **Privacy & Security**,
+**Files and Folders**.
+
+Songs go to an `aiMusicTools` folder in Downloads, unless you choose another folder in **Settings >
+General**. Installations from before version 0.1.34 keep using the one in Music.
 
 ## Settings
 
-- **General**: the theme (Auto follows the system, or Dark or Light), the text size and the save
-  folder.
+- **General**: the theme (Auto follows the system, or Dark or Light), the text size, the save folder,
+  and whether songs are saved as WAV (the default), MP3 or both.
 - **Model**: download, use or delete a model, and choose Standard or Full. A download in progress can
   be canceled.
 - **Engine**: **Device** is Auto (the graphics card when there is a usable one) or CPU. **Threads** is
@@ -165,7 +202,7 @@ was made. A new song never replaces an older one.
 | --- | --- | --- | --- |
 | Settings (`settings.toml`) | `~/Library/Application Support/aiMusicTools` | `%APPDATA%\aiMusicTools\config` | `~/.config/aimusictools` |
 | Models (`models`) and the log (`aimusictools.log`) | `~/Library/Application Support/aiMusicTools` | `%APPDATA%\aiMusicTools\data` | `~/.local/share/aimusictools` |
-| Songs, unless you choose another folder | `~/Music/aiMusicTools` | `Music\aiMusicTools` | `~/Music/aiMusicTools` |
+| Songs, unless you choose another folder | `~/Downloads/aiMusicTools` | `Downloads\aiMusicTools` | `~/Downloads/aiMusicTools` |
 
 The log stays one file: its oldest lines go after 30 days, or when it passes 1 MB.
 
@@ -201,8 +238,8 @@ curl -s http://127.0.0.1:8785/v1/songs/<id>/audio -o song.wav
 | `GET /v1/status` | The app's version, build and commit, the model in use, what it is doing and on which device |
 | `GET /v1/models` | The models: `id`, `title`, `download_bytes`, `downloaded`, `in_use`, `license` |
 | `POST /v1/songs` | Starts a song; answers 202 with `id` and `state` |
-| `GET /v1/songs/<id>` | `state` (`waiting`, `running`, `done`, `failed` or `stopped`), `stage`, `progress` from 0 to 1, `seconds`, `seed`, `error` |
-| `GET /v1/songs/<id>/audio` | The song as a WAV file; 409 until it is done |
+| `GET /v1/songs/<id>` | `state` (`waiting`, `running`, `done`, `failed` or `stopped`), `stage`, `progress` from 0 to 1, `seconds`, `seed`, `format` (`wav` or `mp3`, once saved), `error` |
+| `GET /v1/songs/<id>/audio` | The song as it was saved, a WAV or an MP3; 409 until it is done |
 | `POST /v1/songs/<id>/cancel` | Stops it |
 
 What `POST /v1/songs` takes, as JSON. All of it is optional, but `style` or `lyrics` must hold text:
@@ -216,6 +253,7 @@ What `POST /v1/songs` takes, as JSON. All of it is optional, but `style` or `lyr
 | `language` | The language sung, as a code such as `en` |
 | `bpm` | The tempo |
 | `key` | The key and scale, such as `C major` |
+| `beat` | The beats of a bar: `2/4`, `3/4`, `4/4` or `6/8` |
 | `seed` | A number that makes the same song again |
 | `steps` | How many steps the music generator takes, 1 to 200 |
 | `plan_first` | Whether the model plans the song first. ACE Music V1 Flash always does, ACE-Step 1.5 Base and covers never |
@@ -227,8 +265,9 @@ What `POST /v1/songs` takes, as JSON. All of it is optional, but `style` or `lyr
 
 `data_base64` is the song itself, a WAV, FLAC or MP3, as base64; `file_name` tells which by its
 ending. The app deletes its copy when the order is done, stopped or failed. A request can be up to
-512 MB. An order can hold only one of these. `cover` and `redo` need ACE-Step 1.5 or ACE-Step 1.5 Base; `extract`, `add` and
-`complete` need ACE-Step 1.5 Base. The tracks are `vocals`, `backing_vocals`, `drums`, `percussion`,
+512 MB, its texts together 100,000 characters. An order can hold only one of these. `cover` and
+`redo` need one of the ACE-Step 1.5 models; `extract`, `add` and `complete` need ACE-Step 1.5
+Base. The tracks are `vocals`, `backing_vocals`, `drums`, `percussion`,
 `bass`, `guitar`, `keyboard`, `strings`, `brass`, `woodwinds`, `synth` and `fx`.
 
 Songs made this way are always saved in the save folder. An error answers with
@@ -243,10 +282,11 @@ Its terms are between you and the model's publisher; a model you never download 
 
 | Model | Used for | License | Commercial use |
 | --- | --- | --- | --- |
-| ACE-Step 1.5 (ACE Studio and StepFun) | Songs | MIT | Yes |
-| ACE-Step 1.5 Base (ACE Studio and StepFun) | Single tracks of songs, and songs | MIT | Yes |
-| Qwen3-Embedding-0.6B (Qwen team), part of both ACE-Step 1.5 models | Reading the style and lyrics | Apache 2.0 | Yes |
 | ACE Music V1 Flash (ACE Music) | Songs | ACE Music v1 Flash Community | Yes, up to $500,000 of yearly revenue, with credit and use rules |
+| ACE-Step 1.5 (ACE Studio and StepFun) | Songs | MIT | Yes |
+| ACE-Step 1.5 XL (ACE Studio and StepFun) | Songs | MIT | Yes |
+| ACE-Step 1.5 Base (ACE Studio and StepFun) | Single tracks of songs, and songs | MIT | Yes |
+| Qwen3-Embedding-0.6B (Qwen team), part of every ACE-Step 1.5 model | Reading the style and lyrics | Apache 2.0 | Yes |
 
 - **ACE-Step 1.5:** the music generator, the planner and the sound decoder, under the MIT license.
   Copyright (c) 2026 ACEStep. The files come from
@@ -256,15 +296,20 @@ Its terms are between you and the model's publisher; a model you never download 
   ([Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)). The app makes the 8-bit size
   from these files on your computer. The publisher asks you to check that your songs are original and
   to say that AI was used. The app shows the license for you to accept before the first download.
+- **ACE-Step 1.5 XL:** its music generator, under the MIT license. Copyright (c) 2026 ACEStep. The
+  files come from [ACE-Music/acestep-v15-xl-turbo](https://huggingface.co/ACE-Music/acestep-v15-xl-turbo)
+  (revision d4a0b288b83ebb7e25a8c0b32c573c22e134e8ee), and its planner, sound decoder and text
+  encoder from the ACE-Step 1.5 repository above. The app makes the 8-bit size from these files on
+  your computer and shows the license for you to accept before the first download.
 - **ACE-Step 1.5 Base:** its music generator, under the MIT license. Copyright (c) 2026 ACEStep. The
   files come from [ACE-Music/acestep-v15-base](https://huggingface.co/ACE-Music/acestep-v15-base)
   (revision e432212fec32b8965a14ffa57ae653438d6abd14), and its sound decoder and text encoder from
   the ACE-Step 1.5 repository above. It has no planner. The app makes the 8-bit size from these files
   on your computer and shows the license for you to accept before the first download.
-- **Qwen3-Embedding-0.6B:** the text encoder of both ACE-Step 1.5 models, by the
+- **Qwen3-Embedding-0.6B:** the text encoder of the ACE-Step 1.5 models, by the
   [Qwen team](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B), under the
   [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). It comes with the download
-  of either model.
+  of each of them.
 - **ACE Music V1 Flash:** licensed under the
   [ACE Music v1 Flash Community License Agreement](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/24af681c6be59f85cca8213a898de2e0b854ea04/LICENSE).
   © 2026 TimeDomain, Inc. All Rights Reserved. The files come from
@@ -285,6 +330,10 @@ aiMusicTools is licensed under MIT + Commons Clause (see [`LICENSE`](LICENSE)), 
 Partners, LLC as licensor and copyright holder. The models come under their own licenses; see
 [Model licenses](#model-licenses).
 
+[PRIVACY.md](PRIVACY.md) says what the app stores and when it uses the internet, and
+[CODE-SIGNING-POLICY.md](CODE-SIGNING-POLICY.md) says how the files are made and how to check a
+download.
+
 The app's license and the notices of everything built into it come with every copy: in
 `aiMusicTools.app/Contents/Resources` on a Mac, in the folder it is installed in on Windows, and in
 `/usr/share/doc/<package>` on Linux. [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) lists them all.
@@ -295,7 +344,8 @@ download.
 
 ## Credits
 
-- **Music models:** [ACE-Step 1.5](https://huggingface.co/ACE-Music/Ace-Step1.5) and
+- **Music models:** [ACE-Step 1.5](https://huggingface.co/ACE-Music/Ace-Step1.5),
+  [ACE-Step 1.5 XL](https://huggingface.co/ACE-Music/acestep-v15-xl-turbo) and
   [ACE-Step 1.5 Base](https://huggingface.co/ACE-Music/acestep-v15-base) by ACE Studio and StepFun,
   MIT license, with the text encoder
   [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) by the Qwen team, Apache

@@ -10,11 +10,11 @@ The `.deb` is not signed. Check it by its SHA-256 below.
 
 ## macOS
 
-There is no Mac download yet.
+The app in the `.dmg` is signed with the project's Apple Developer ID and notarized by Apple, with the notarization ticket stapled to the app, so macOS opens it without extra steps. Check the file by its SHA-256 below.
 
 ## How a release is made
 
-- The builds are made from the private source by build agents in the owner's own cloud workspace. The agents have no signing keys.
+- The builds are made from the private source by build agents in the owner's own cloud workspace.
 - Each finished file is unpacked and checked before it is published.
 - The owner approves each release, and the files are then put on the [Releases page](https://github.com/ai4coo/aiMusicTools/releases).
 
@@ -24,6 +24,12 @@ In PowerShell:
 
 ```
 Get-FileHash .\aiMusicTools-Setup-<version>-vulkan-win-x64.zip -Algorithm SHA256
+```
+
+On a Mac, in Terminal:
+
+```
+shasum -a 256 aiMusicTools-<version>-macos-arm64.dmg
 ```
 
 On Linux:
