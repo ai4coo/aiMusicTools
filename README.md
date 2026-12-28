@@ -167,8 +167,8 @@ is being made, nothing can be played.
 The **Songs** tab lists what you saved, newest first. For each song: **Play**, **Show in folder**,
 **Use again** (puts its style, lyrics and settings back on the Create tab) and **Delete**.
 
-Songs are WAV files (48 kHz, stereo, 24-bit), or MP3s (320 kbit/s, about 7 times smaller), or both, as
-you choose with **Song format** in **Settings > General**. A small `.json` file beside each holds how
+Songs are MP3 files (320 kbit/s), or WAV files (48 kHz, stereo, 24-bit, about 7 times larger), or both,
+as you choose with **Song format** in **Settings > General**. A small `.json` file beside each holds how
 it was made. Each song also carries its title, style, lyrics and settings (model, size, seed, and the tempo,
 key, beat and length you set) inside its own file, where other players show them. No folder names
 and nothing about you go in. A new song never replaces an older one.
@@ -185,7 +185,7 @@ General**. Installations from before version 0.1.34 keep using the one in Music.
 ## Settings
 
 - **General**: the theme (Auto follows the system, or Dark or Light), the text size, the save folder,
-  and whether songs are saved as WAV (the default), MP3 or both.
+  and whether songs are saved as MP3 (the default), WAV or both.
 - **Model**: download, use or delete a model, and choose Standard or Full. A download in progress can
   be canceled.
 - **Engine**: **Device** is Auto (the graphics card when there is a usable one) or CPU. **Threads** is
@@ -230,7 +230,7 @@ The answer has the song's `id` and `state`. Ask how far it is, and fetch it when
 
 ```
 curl -s http://127.0.0.1:8785/v1/songs/<id>
-curl -s http://127.0.0.1:8785/v1/songs/<id>/audio -o song.wav
+curl -s http://127.0.0.1:8785/v1/songs/<id>/audio -o song.mp3
 ```
 
 | Call | What it does |
